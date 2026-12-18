@@ -1,0 +1,32 @@
+{
+  "name": "dsh-plugin-ela",
+  "version": "0.0.1",
+  "description": "ELA — uma co-host persistente para o DeepSeek Harness. Uma persona com voz, memória e presença, que participa na conversa sem ser chamada.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "agent",
+    "persona",
+    "avatar"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "src"
+  ]
+}
