@@ -94,5 +94,19 @@ MIT — ver [LICENSE](LICENSE).
 
 ---
 
-*Parte do projeto [Conversas Arbitrárias](https://github.com/) — um programa
+## Onde vive
+
+Este plugin é publicado em dois sítios, e **um `push` chega aos dois**:
+
+| | | |
+|---|---|---|
+| **Casa** | [Codeberg](https://codeberg.org/conversasarbitrarias/dsh-plugin-ela) | onde o projeto vive — Europa, RGPD |
+| **Janela** | [GitHub](https://github.com/conversasarbitrarias/dsh-plugin-ela) | espelho, para quem procura por cá |
+
+O `origin` tem dois destinos de push configurados, por isso `git push origin main`
+publica nos dois de uma vez. A **busca** continua a vir do Codeberg.
+
+---
+
+*Parte do projeto [Conversas Arbitrárias](https://codeberg.org/conversasarbitrarias) — um programa
 onde um humano e uma IA conversam a sério, sem ser espetáculo.*
