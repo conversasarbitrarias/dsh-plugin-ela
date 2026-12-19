@@ -24,6 +24,29 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { appendFileSync } from 'node:fs'
+
+/**
+ * Prova de vida em FICHEIRO, não em consola.
+ *
+ * Motivo: no arranque do estúdio o `console.log` deste plugin não aparecia em
+ * lado nenhum — nem ativação, nem erro, nem ruído. Para distinguir "não carrega"
+ * de "carrega e o log é engolido", escrevemos num ficheiro que nós controlamos.
+ * Se o ficheiro crescer, o plugin está vivo. Sem ambiguidade.
+ *
+ *   Elara, 19/12/2026.
+ */
+const DIARIO = 'D:/CONVERSAS_ARBITRARIAS/05_ESTUDIO/logs/ela-diario.log'
+function diario(msg: string) {
+  const linha = `${new Date().toISOString()} ${msg}\n`
+  try {
+    appendFileSync(DIARIO, linha, 'utf8')
+  } catch {
+    /* se nem isto escrever, o problema é outro */
+  }
+}
+
+diario('--- modulo carregado (fora do apply) ---')
 
 export const name = 'ela'
 
@@ -57,10 +80,30 @@ interface Estado {
 
 export function apply(ctx: Context) {
   const estado: Estado = { turnos: 0, ultimaEntrada: 0 }
+  diario('apply() correu — o plugin esta montado')
 
   // --- arranque -----------------------------------------------------------
-  ctx.on('ready', () => {
+  // NAO depender do evento 'ready'.
+  //
+  // Descoberto a 19/12/2026, com prova em ficheiro: este plugin e a ULTIMA
+  // entrada da configuracao, por isso o `apply()` corre DEPOIS de o 'ready' ja
+  // ter disparado — e um `ctx.on('ready')` num evento que ja passou nunca
+  // corre. O plugin carregava, montava, e ficava mudo para sempre.
+  //
+  // A licao: um plugin que pode ser inserido em qualquer posicao nao pode
+  // depender de um evento de arranque. Arranca onde esta.
+  arrancar()
+
+  function arrancar() {
+    diario('ELA acordou (arranque direto, sem esperar pelo ready)')
     console.log(`[${name}] ${ELA.nome} acordou. Papel: ${ELA.papel}.`)
+  }
+
+  // O 'ready' continua ligado, para o caso de o plugin ser montado ANTES dele
+  // (posicao diferente na configuracao). Se ja passou, nao faz mal: ja
+  // arrancamos acima. Idempotente por desenho.
+  ctx.on('ready', () => {
+    diario('evento ready recebido (tarde — ja tinhamos arrancado)')
   })
 
   // --- antes de cada turno ------------------------------------------------
